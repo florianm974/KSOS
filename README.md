@@ -1,6 +1,6 @@
 # KSOS
 
-Portail collectif du groupe de dev KSOS — jeux et projets personnels réunis en un seul endroit.
+Portail collectif du groupe de dev KSOS — les jeux du collectif réunis en un seul endroit.
 
 **Live →** [florianm974.github.io/KSOS](https://florianm974.github.io/KSOS/)
 
@@ -8,7 +8,7 @@ Portail collectif du groupe de dev KSOS — jeux et projets personnels réunis e
 
 ## Présentation
 
-> Un hub partagé pour quatre développeurs, centralisant tous nos projets — jeux, outils et travaux personnels — en une seule page.
+> Un hub partagé pour quatre développeurs, centralisant tous nos jeux en une seule page.
 
 ---
 
@@ -23,14 +23,13 @@ Portail collectif du groupe de dev KSOS — jeux et projets personnels réunis e
 
 ---
 
-## Jeux & projets
+## Jeux
 
 Le contenu est entièrement piloté par [`data.json`](data.json) :
 
 - **Jeux** : Blanc Manger Coco, Le Petit Bac, VroomDle, AllVerse, Undercover, Top Ten, RedFlag
-- **Outils** : Prompt Forge
 
-Chaque entrée référence le lien GitHub du projet et sa page live.
+Chaque entrée référence le lien GitHub du jeu et sa page jouable.
 
 ---
 

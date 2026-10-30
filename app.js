@@ -1,4 +1,4 @@
-// KSOS — Portail de jeux & projets (app.js)
+// KSOS — Portail de jeux (app.js)
 "use strict";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -98,12 +98,12 @@ function createMemberBadge(member) {
   return link;
 }
 
-function createCard(item, type) {
+function createCard(item) {
   const card = document.createElement("article");
   card.className = "card";
 
-  const actionLabel = type === "game" ? "Jouer" : "Ouvrir";
-  const titleText = item.title || "Projet";
+  const actionLabel = "Jouer";
+  const titleText = item.title || "Jeu";
 
   const top = document.createElement("div");
   top.className = "card-top";
@@ -134,7 +134,7 @@ function createCard(item, type) {
 
   const badge = document.createElement("span");
   badge.className = "card-badge";
-  badge.textContent = item.tagText || "Projet";
+  badge.textContent = item.tagText || "Jeu";
 
   const meta = document.createElement("div");
   meta.className = "card-meta";
@@ -202,7 +202,7 @@ function createCard(item, type) {
   return card;
 }
 
-function renderGrid(container, items, type) {
+function renderGrid(container, items) {
   clearElement(container);
   if (items.length === 0) {
     const empty = document.createElement("p");
@@ -212,7 +212,7 @@ function renderGrid(container, items, type) {
     return;
   }
   items.forEach((item, index) => {
-    const card = createCard(item, type);
+    const card = createCard(item);
     card.style.setProperty("--i", String(index));
     container.appendChild(card);
   });
@@ -293,13 +293,11 @@ function initSpotlight() {
 async function init() {
   const membersContainer = document.getElementById("members-container");
   const gamesContainer = document.getElementById("games-container");
-  const projectsContainer = document.getElementById("projects-container");
   const gamesCount = document.getElementById("games-count");
-  const projectsCount = document.getElementById("projects-count");
   const footerLinks = document.getElementById("footer-links");
   const currentYear = document.getElementById("current-year");
 
-  if (!gamesContainer || !projectsContainer || !currentYear) return;
+  if (!gamesContainer || !currentYear) return;
 
   currentYear.textContent = String(new Date().getFullYear());
 
@@ -310,7 +308,6 @@ async function init() {
     appData = await response.json();
   } catch (_) {
     clearElement(gamesContainer);
-    clearElement(projectsContainer);
 
     const message = document.createElement("div");
     message.className = "empty-state";
@@ -334,7 +331,6 @@ async function init() {
 
   const members = Array.isArray(appData.members) ? appData.members : [];
   const games = Array.isArray(appData.games) ? appData.games : [];
-  const projects = Array.isArray(appData.projects) ? appData.projects : [];
 
   // Membres
   if (membersContainer) {
@@ -358,12 +354,10 @@ async function init() {
     });
   }
 
-  // Rendu des listes
-  renderGrid(gamesContainer, games, "game");
-  renderGrid(projectsContainer, projects, "project");
+  // Rendu des jeux
+  renderGrid(gamesContainer, games);
 
   if (gamesCount) gamesCount.textContent = pluralize(games.length, "jeu");
-  if (projectsCount) projectsCount.textContent = pluralize(projects.length, "outil");
 }
 
 document.addEventListener("DOMContentLoaded", () => {

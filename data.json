@@ -130,23 +130,5 @@
         "JavaScript"
       ]
     }
-  ],
-  "projects": [
-    {
-      "id": "florianm974-prompt-forge",
-      "title": "Prompt Forge",
-      "author": "florianm974",
-      "createdAt": "2026-04-13",
-      "url": "https://florianm974.github.io/prompt-forge/",
-      "github": "https://github.com/florianm974/prompt-forge",
-      "desc": "Outil de prompt engineering pour concevoir, tester et affiner des prompts IA de manière structurée et reproductible.",
-      "icon": "⚙️",
-      "tagText": "Outil IA",
-      "techs": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ]
-    }
   ]
 }
