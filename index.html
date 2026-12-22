@@ -41,12 +41,10 @@
     <script>
       (function () {
         try {
-          var theme = localStorage.getItem("ksos-theme");
-          if (theme !== "light" && theme !== "dark") {
-            theme = window.matchMedia("(prefers-color-scheme: light)").matches
-              ? "light"
-              : "dark";
-          }
+          var mode = localStorage.getItem("theme") || localStorage.getItem("ksos-theme") || "auto";
+          var theme = mode === "light" || (mode === "auto" && window.matchMedia("(prefers-color-scheme: light)").matches)
+            ? "light"
+            : "dark";
           document.documentElement.setAttribute("data-theme", theme);
         } catch (_) {}
       })();

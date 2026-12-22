@@ -5,7 +5,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const AVATAR_FALLBACK =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2312101d'/%3E%3Cpath d='M32 34c8.3 0 15 6.7 15 15H17c0-8.3 6.7-15 15-15zm0-18a9 9 0 110 18 9 9 0 010-18z' fill='%239b98ad'/%3E%3C/svg%3E";
 
-const THEME_KEY = "ksos-theme";
+const THEME_KEY = "theme";
 const NEW_ITEM_THRESHOLD_MS = 7 * 24 * 60 * 60 * 1000;
 
 function clearElement(node) {
@@ -218,49 +218,55 @@ function renderGrid(container, items) {
   });
 }
 
-function applyTheme(theme) {
+let themeMode = "auto";
+const themeMedia = window.matchMedia("(prefers-color-scheme: light)");
+
+function resolvedTheme() {
+  return themeMode === "light" || (themeMode === "auto" && themeMedia.matches)
+    ? "light"
+    : "dark";
+}
+
+function applyTheme() {
+  const theme = resolvedTheme();
   document.documentElement.setAttribute("data-theme", theme);
 
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) {
-    meta.setAttribute("content", theme === "light" ? "#f5f6fb" : "#08080d");
-  }
+  if (meta) meta.setAttribute("content", theme === "light" ? "#f5f6fb" : "#08080d");
 
   const toggle = document.getElementById("theme-toggle");
   if (toggle) {
-    const toLight = theme !== "light";
-    toggle.textContent = toLight ? "☀️" : "🌙";
-    toggle.setAttribute(
-      "aria-label",
-      toLight ? "Passer au thème clair" : "Passer au thème sombre",
-    );
+    const labels = {
+      auto: "Thème automatique",
+      light: "Thème clair — cliquer pour le thème sombre",
+      dark: "Thème sombre — cliquer pour le thème automatique",
+    };
+    toggle.textContent = themeMode === "auto" ? "🌓" : themeMode === "light" ? "☀️" : "🌙";
+    toggle.setAttribute("aria-label", labels[themeMode]);
+    toggle.title = labels[themeMode];
+    toggle.dataset.themeMode = themeMode;
+    toggle.setAttribute("aria-pressed", String(themeMode === "light"));
   }
 }
 
 function initTheme() {
-  let stored = null;
   try {
-    stored = localStorage.getItem(THEME_KEY);
+    const stored = localStorage.getItem(THEME_KEY) || localStorage.getItem("ksos-theme");
+    if (stored === "light" || stored === "dark" || stored === "auto") themeMode = stored;
   } catch (_) {}
 
-  const theme =
-    stored === "light" || stored === "dark"
-      ? stored
-      : document.documentElement.getAttribute("data-theme") || "dark";
-
-  applyTheme(theme);
+  applyTheme();
+  themeMedia.addEventListener("change", applyTheme);
 
   const toggle = document.getElementById("theme-toggle");
   if (!toggle) return;
   toggle.addEventListener("click", () => {
-    const next =
-      document.documentElement.getAttribute("data-theme") === "light"
-        ? "dark"
-        : "light";
+    themeMode = themeMode === "auto" ? "light" : themeMode === "light" ? "dark" : "auto";
     try {
-      localStorage.setItem(THEME_KEY, next);
+      localStorage.setItem(THEME_KEY, themeMode);
+      localStorage.removeItem("ksos-theme");
     } catch (_) {}
-    applyTheme(next);
+    applyTheme();
   });
 }
 
