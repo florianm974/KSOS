@@ -1,31 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#070b13"/>
-      <stop offset="100%" stop-color="#0e1626"/>
-    </linearGradient>
-    <linearGradient id="text" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#c9a86a"/>
-      <stop offset="100%" stop-color="#bf6b55"/>
-    </linearGradient>
-    <radialGradient id="orb1" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#bf6b55" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#bf6b55" stop-opacity="0"/>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.16"/>
+    </pattern>
+    <radialGradient id="fade" cx="0.5" cy="0" r="0.9">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="orb2" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#c9a86a" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#c9a86a" stop-opacity="0"/>
-    </radialGradient>
+    <mask id="mask">
+      <rect width="1200" height="630" fill="url(#fade)"/>
+    </mask>
   </defs>
 
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <circle cx="200" cy="120" r="300" fill="url(#orb1)"/>
-  <circle cx="1050" cy="520" r="340" fill="url(#orb2)"/>
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  <rect width="1200" height="630" fill="url(#dots)" mask="url(#mask)"/>
 
-  <text x="600" y="290" font-family="Arial, sans-serif" font-size="200" font-weight="900" text-anchor="middle" fill="url(#text)" letter-spacing="-8">KSOS</text>
+  <text x="600" y="300" font-family="'DotGothic16', 'Courier New', monospace" font-size="210" font-weight="400" text-anchor="middle" fill="#f4f4f4" letter-spacing="16">KSOS</text>
+  <rect x="588" y="330" width="24" height="4" fill="#ff3d3d"/>
 
-  <text x="600" y="390" font-family="Arial, sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#cbd5e1" letter-spacing="6">PORTAIL DE JEUX</text>
-  <text x="600" y="455" font-family="Arial, sans-serif" font-size="30" font-weight="500" text-anchor="middle" fill="#94a3b8" letter-spacing="2">Collectif de développeurs — La Réunion</text>
-
-  <circle cx="600" cy="505" r="8" fill="#c9a86a"/>
+  <text x="600" y="392" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="30" font-weight="500" text-anchor="middle" fill="#a3a3a3" letter-spacing="12">PORTAIL DE JEUX</text>
+  <text x="600" y="448" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="20" font-weight="400" text-anchor="middle" fill="#8a8a8a" letter-spacing="4">Collectif de développeurs — La Réunion</text>
 </svg>

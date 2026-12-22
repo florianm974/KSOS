@@ -3,9 +3,9 @@
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const AVATAR_FALLBACK =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2312101d'/%3E%3Cpath d='M32 34c8.3 0 15 6.7 15 15H17c0-8.3 6.7-15 15-15zm0-18a9 9 0 110 18 9 9 0 010-18z' fill='%239b98ad'/%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23141414'/%3E%3Cpath d='M32 34c8.3 0 15 6.7 15 15H17c0-8.3 6.7-15 15-15zm0-18a9 9 0 110 18 9 9 0 010-18z' fill='%238a8a8a'/%3E%3C/svg%3E";
 
-const THEME_KEY = "ksos-theme";
+const THEME_KEY = "theme";
 const NEW_ITEM_THRESHOLD_MS = 7 * 24 * 60 * 60 * 1000;
 
 function clearElement(node) {
@@ -218,76 +218,36 @@ function renderGrid(container, items) {
   });
 }
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
+function applyTheme(light) {
+  document.documentElement.classList.toggle("light", light);
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", theme === "light" ? "#f5f6fb" : "#08080d");
+    meta.setAttribute("content", light ? "#f4f4f4" : "#0a0a0a");
   }
 
   const toggle = document.getElementById("theme-toggle");
   if (toggle) {
-    const toLight = theme !== "light";
-    toggle.textContent = toLight ? "☀️" : "🌙";
+    toggle.setAttribute("aria-pressed", String(light));
     toggle.setAttribute(
       "aria-label",
-      toLight ? "Passer au thème clair" : "Passer au thème sombre",
+      light ? "Passer au thème sombre" : "Passer au thème clair",
     );
   }
 }
 
 function initTheme() {
-  let stored = null;
-  try {
-    stored = localStorage.getItem(THEME_KEY);
-  } catch (_) {}
-
-  const theme =
-    stored === "light" || stored === "dark"
-      ? stored
-      : document.documentElement.getAttribute("data-theme") || "dark";
-
-  applyTheme(theme);
+  applyTheme(document.documentElement.classList.contains("light"));
 
   const toggle = document.getElementById("theme-toggle");
   if (!toggle) return;
   toggle.addEventListener("click", () => {
-    const next =
-      document.documentElement.getAttribute("data-theme") === "light"
-        ? "dark"
-        : "light";
+    const next = !document.documentElement.classList.contains("light");
     try {
-      localStorage.setItem(THEME_KEY, next);
+      localStorage.setItem(THEME_KEY, next ? "light" : "dark");
     } catch (_) {}
     applyTheme(next);
   });
-}
-
-function initSpotlight() {
-  const glow = document.querySelector(".cursor-glow");
-  if (!glow) return;
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  let frame = 0;
-  let x = 0;
-  let y = 0;
-
-  window.addEventListener(
-    "mousemove",
-    (event) => {
-      x = event.clientX;
-      y = event.clientY;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        document.documentElement.style.setProperty("--mx", `${x}px`);
-        document.documentElement.style.setProperty("--my", `${y}px`);
-      });
-    },
-    { passive: true },
-  );
 }
 
 async function init() {
@@ -362,6 +322,5 @@ async function init() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
-  initSpotlight();
   init();
 });
