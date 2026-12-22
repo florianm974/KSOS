@@ -35,8 +35,8 @@ Chaque entrée référence le lien GitHub du jeu et sa page jouable.
 
 ## Fonctionnalités
 
-- Direction artistique commune (`tokens.css` + `ui.css` du design-system) : monochrome + accent rouge, dot-grid, DotGothic16 / Space Grotesk / JetBrains Mono
-- Mode sombre / clair au choix (clé `theme`, suit la préférence système par défaut)
+- Thème « Aurora » : halos violet/cyan animés en fond, halo qui suit la souris, cartes à liseré dégradé
+- Mode sombre / clair au choix (mémorisé, suit la préférence système par défaut)
 - Badge de catégorie, badges de technologies et date de création (pastille « Nouveau » si récent)
 - Contenu et membres pilotés par `data.json`
 - Accessibilité : lien d'évitement, focus visible, respect de `prefers-reduced-motion`
