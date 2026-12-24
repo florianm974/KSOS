@@ -15,6 +15,9 @@
     />
 
     <!-- SEO & Réseaux Sociaux (Open Graph / Twitter Cards) -->
+    <link rel="canonical" href="https://florianm974.github.io/KSOS/" />
+    <meta property="og:site_name" content="KSOS" />
+    <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content="KSOS — Portail de jeux" />
     <meta
       property="og:description"
@@ -24,12 +27,18 @@
     <meta property="og:url" content="https://florianm974.github.io/KSOS/" />
     <meta
       property="og:image"
-      content="https://florianm974.github.io/KSOS/assets/og-ksos.svg"
+      content="https://florianm974.github.io/KSOS/assets/og-ksos.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="KSOS — Portail de jeux du collectif, développeurs à La Réunion"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:image"
-      content="https://florianm974.github.io/KSOS/assets/og-ksos.svg"
+      content="https://florianm974.github.io/KSOS/assets/og-ksos.png"
     />
 
     <link
@@ -54,7 +63,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link href="./style.css" rel="stylesheet" />
@@ -93,6 +102,40 @@
           <h2 id="games-title" class="section-title">Jeux</h2>
           <span id="games-count" class="section-count" aria-live="polite"></span>
         </div>
+
+        <!-- Barre d'outils : recherche, filtres par membre, tri, jeu au hasard -->
+        <div class="toolbar" role="search" aria-label="Filtrer et trier les jeux">
+          <div class="toolbar-row">
+            <label class="search">
+              <span class="visually-hidden">Rechercher un jeu</span>
+              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                id="games-search"
+                type="search"
+                placeholder="Rechercher un jeu, un genre…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </label>
+            <button id="random-game" class="random-btn" type="button" title="Ouvrir un jeu au hasard">
+              🎲 Au hasard
+            </button>
+          </div>
+          <div class="toolbar-row">
+            <div id="member-filters" class="chips" role="group" aria-label="Filtrer par membre"></div>
+            <label class="sort">
+              <span class="visually-hidden">Trier les jeux</span>
+              <select id="games-sort">
+                <option value="recent">Plus récents</option>
+                <option value="az">A → Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
         <div id="games-container" class="grid"></div>
       </section>
 
@@ -100,6 +143,12 @@
       <footer class="footer">
         <p class="footer-copy">© <span id="current-year"></span> KSOS</p>
         <div id="footer-links" class="footer-links"></div>
+        <p class="footer-note">
+          Un jeu à proposer ?
+          <a href="https://github.com/florianm974/KSOS" target="_blank" rel="noopener noreferrer"
+            >Contribuer sur GitHub</a
+          >
+        </p>
       </footer>
     </main>
 

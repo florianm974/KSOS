@@ -27,6 +27,9 @@
       "github": "https://github.com/fall974/Blanc-Manger-Coco",
       "desc": "Le célèbre jeu d'ambiance adapté sur navigateur en multijoueur. Le Boss propose une phrase à trou, et les autres joueurs doivent la compléter avec leur réponse la plus décalée !",
       "icon": "🥥",
+      "image": "assets/shots/fall974-blanc-manger-coco.webp",
+      "imageAlt": "Écran d'accueil de Blanc Manger Coco avec le bouton « C'est parti ! »",
+      "players": "Solo & multijoueur",
       "tagText": "Party game",
       "techs": [
         "HTML",
@@ -43,6 +46,9 @@
       "github": "https://github.com/fall974/Le-Petit-Bac-Jeux-vid-o-",
       "desc": "Adaptation du célèbre jeu de société. Trouvez des mots commençant par la bonne lettre dans chaque catégorie avant la fin du temps imparti.",
       "icon": "🔤",
+      "image": "assets/shots/fall974-le-petit-bac.webp",
+      "imageAlt": "Écran d'accueil du Petit Bac avec les modes Solo et Multijoueur",
+      "players": "Solo & multijoueur",
       "tagText": "Quiz",
       "techs": [
         "HTML",
@@ -51,14 +57,17 @@
       ]
     },
     {
-      "id": "albarkun222-vroomdle",
-      "title": "VroomDle",
+      "id": "albarkun222-cardle",
+      "title": "CarDle",
       "author": "AlbarKun222",
       "createdAt": "2026-04-03",
       "url": "https://AlbarKun222.github.io/VroomDle/",
       "github": "https://github.com/AlbarKun222/VroomDle",
       "desc": "Jeu de devinettes sur le thème de l'automobile, dans l'esprit Wordle. Identifiez la voiture mystère en un minimum d'essais.",
       "icon": "🏎️",
+      "image": "assets/shots/albarkun222-cardle.webp",
+      "imageAlt": "Partie de CarDle après un essai sur la Ferrari F40",
+      "players": "Solo",
       "tagText": "Déduction",
       "techs": [
         "HTML",
@@ -75,6 +84,9 @@
       "github": "https://github.com/AlbarKun222/AllVerse",
       "desc": "Jeu de cartes TCG gacha. Faites des tirages, collectionnez des cartes par rareté, améliorez votre puissance et débloquez des récompenses !",
       "icon": "🃏",
+      "image": "assets/shots/albarkun222-allverse.webp",
+      "imageAlt": "Onglet Tirages d'AllVerse avec la bannière événement Minecraft",
+      "players": "Solo",
       "tagText": "TCG",
       "techs": [
         "HTML",
@@ -91,6 +103,9 @@
       "github": "https://github.com/Infinity974/undercover",
       "desc": "Adaptation du jeu Undercover. Chaque joueur reçoit un mot secret — les agents infiltrés doivent se fondre dans la masse sans se faire démasquer.",
       "icon": "🕵️",
+      "image": "assets/shots/infinity974-undercover.webp",
+      "imageAlt": "Écran des règles d'Undercover",
+      "players": "3 à 20 joueurs",
       "tagText": "Party game",
       "techs": [
         "HTML",
@@ -107,6 +122,9 @@
       "github": "https://github.com/Infinity974/topten",
       "desc": "Le jeu de l'échelle infernale en multijoueur temps réel. Recevez un numéro secret de 1 à 10, répondez au thème selon votre intensité, et laissez le Cap'ten tout classer dans le bon ordre !",
       "icon": "🔟",
+      "image": "assets/shots/infinity974-top-ten.webp",
+      "imageAlt": "Écran d'accueil de Top Ten pour créer ou rejoindre un salon",
+      "players": "Dès 2 joueurs",
       "tagText": "Party game",
       "techs": [
         "HTML",
@@ -123,6 +141,9 @@
       "github": "https://github.com/Infinity974/redflag",
       "desc": "Le party game où séduire, c'est survivre. Un mélange UNO + Exploding Kittens + Cards Against Humanity. 4 à 8 joueurs, 3 niveaux de bots et ~165 cartes.",
       "icon": "🚩",
+      "image": "assets/shots/infinity974-redflag.webp",
+      "imageAlt": "Écran d'accueil de RedFlag pour créer un salon ou rejoindre une partie",
+      "players": "4 à 8 joueurs",
       "tagText": "Party game",
       "techs": [
         "HTML",
